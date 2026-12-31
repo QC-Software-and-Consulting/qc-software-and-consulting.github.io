@@ -1,0 +1,24 @@
+name: Deploy Test Environment
+
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-deploy-test:
+    name: Build & Deploy Staging (test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+
+      - name: Verify static site files
+        run: |
+          echo "### Static Staging Check" >> "$GITHUB_STEP_SUMMARY"
+          ls -la >> "$GITHUB_STEP_SUMMARY"
